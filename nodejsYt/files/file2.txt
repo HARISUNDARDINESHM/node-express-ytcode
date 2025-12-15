@@ -1,0 +1,68 @@
+Skip to content
+Chat history
+You said:
+const fs=require('fs')
+fs.readFile('./files/file1.txt',(err,data)=>
+{
+    if(err) throw err;
+    console.log(data.toString())
+})
+ChatGPT said:
+
+Nice 👍 you’re using Node.js fs.readFile to read a file asynchronously.
+
+Let me explain your code step by step:
+
+const fs = require('fs');  // Import the 'fs' (File System) module
+
+fs.readFile('./files/file1.txt', (err, data) => {
+    if (err) throw err;        // If there's an error (e.g. file not found), throw error
+    console.log(data.toString());  // Convert the Buffer to string and print contents
+});
+
+🔑 Key Points:
+
+    fs.readFile(path, callback) is asynchronous → it reads the file without blocking other operations.
+
+    data returned is a Buffer (binary data), so you use .toString() to convert it to text.
+
+    If file1.txt doesn’t exist in ./files/, you’ll get an error like:
+    Error: ENOENT: no such file or directory, open './files/file1.txt'
+
+✅ Example: If your file1.txt contains
+
+Hello, Node.js!
+
+Your output will be:
+
+Hello, Node.js!
+
+👉 Do you also want me to show you the synchronous version (fs.readFileSync) or the Promise-based version (fs.promises.readFile) for modern async/await style?
+You said:
+it displays utf8
+ChatGPT said:
+
+Ah got it 👍. By default, when you use
+
+fs.readFile('./files/file1.txt', (err, data) => { ... })
+
+the data you get is a Buffer (raw bytes).
+When you do .toString() without arguments, Node assumes UTF-8 encoding. That’s why you’re seeing UTF-8 output.
+
+✅ If you want to directly read it as text instead of dealing with Buffer, just pass the encoding:
+
+const fs = require('fs');
+
+fs.readFile('./files/file1.txt', 'utf8', (err, data) => {
+    if (err) throw err;
+    console.log(data);  // Already a string, no need for .toString()
+});
+
+Now data will always be a UTF-8 string.
+
+👉 Question: Do you want me to also show you how to read the file in other encodings (like ASCII, Base64, hex), or just keep it simple with UTF-8?
+Unlock more with Plus
+ChatGPT Plus gives you higher limits, smarter models, and Sora for video.
+
+
+ChatGPT can make mistakes. Check important info. See Cookie Preferences.
